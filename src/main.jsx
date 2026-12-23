@@ -31,7 +31,7 @@ function App(){
  const toast=t=>{setNotice(t);setTimeout(()=>setNotice(''),2600)};
  const openAdd=()=>{setEditing(null);setForm(active==='purchases'?{date:today(),status:'待入库'}:active==='orders'?{date:today(),status:'待发货'}:active==='inventory'?{warehouse:'默认仓',movement:'入库'}:active==='finance'?{date:today(),type:'收入'}:{});setModal(true)};
  const openEdit=row=>{setEditing(row.id);setForm({...row});setModal(true)};
- const syncInventory=(list,product,delta,kind)=>{const exists=list.find(x=>x.sku===product.sku);if(exists)return list.map(x=>x.sku===product.sku?{...x,stock:Number(x.stock||0)+delta,inQty:Number(x.inQty||0)+(kind==='in'?delta:0),outQty:Number(x.outQty||0)+(kind==='out'?delta:0)}:x);return[...list,{id:Date.now()+Math.random(),sku:product.sku,name:product.name,warehouse:'默认仓',inQty:kind==='in'?delta:0,outQty:kind==='out'?delta:0,stock:delta}]};
+ const syncInventory=(list,product,delta,kind)=>{const exists=list.find(x=>x.sku===product.sku);if(exists)return list.map(x=>x.sku===product.sku?{...x,stock:Number(x.stock||0)+delta,inQty:Number(x.inQty||0)+(kind==='in'?Math.abs(delta):0),outQty:Number(x.outQty||0)+(kind==='out'?Math.abs(delta):0)}:x);return[...list,{id:Date.now()+Math.random(),sku:product.sku,name:product.name,warehouse:'默认仓',inQty:kind==='in'?delta:0,outQty:kind==='out'?delta:0,stock:delta}]};
  const save=()=>{
   const row={...form,id:editing||Date.now()};
   if(active==='products'){
