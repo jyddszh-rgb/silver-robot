@@ -13,7 +13,7 @@ const initial={
 };
 const modules=[{key:'dashboard',label:'经营总览',icon:LayoutDashboard},{key:'products',label:'商品管理',icon:Package},{key:'purchases',label:'采购管理',icon:ShoppingCart},{key:'inventory',label:'库存管理',icon:Warehouse},{key:'orders',label:'订单管理',icon:ClipboardList},{key:'finance',label:'财务管理',icon:Wallet},{key:'analytics',label:'数据分析',icon:ChartNoAxesCombined}];
 const configs={
- products:{title:'商品管理',desc:'维护商品档案、SKU、采购成本与销售价格',add:'新增商品',fields:[['sku','商品SKU'],['name','商品名称'],['category','商品分类'],['unit','单位'],['cost','采购成本'],['price','销售价格'],['stock','当前库存']],cols:[['sku','商品SKU'],['name','商品名称'],['category','分类'],['cost','采购成本'],['price','销售价格'],['stock','库存']]},
+ products:{title:'商品管理',desc:'维护商品档案、SKU、采购成本与销售价格',add:'新增商品',fields:[['sku','商品SKU'],['name','货号'],['category','商品分类'],['unit','单位'],['cost','采购成本'],['price','销售价格'],['stock','当前库存']],cols:[['sku','商品SKU'],['name','货号'],['category','分类'],['cost','采购成本'],['price','销售价格'],['stock','库存']]},
  purchases:{title:'采购管理',desc:'采购单入库后自动增加库存，并登记采购支出',add:'新建采购单',fields:[['no','采购单号'],['supplier','供应商'],['date','采购日期'],['sku','商品SKU'],['qty','采购数量'],['unitCost','采购单价'],['status','状态']],cols:[['no','采购单号'],['supplier','供应商'],['date','日期'],['items','采购明细'],['amount','采购金额'],['status','状态']]},
  inventory:{title:'库存管理',desc:'实时查看库存，并保留采购入库与销售出库流水',add:'手动调整库存',fields:[['sku','商品SKU'],['warehouse','仓库'],['movement','调整方向'],['qty','调整数量'],['note','调整原因']],cols:[['sku','商品SKU'],['name','商品名称'],['warehouse','仓库'],['inQty','累计入库'],['outQty','累计出库'],['stock','当前库存']]},
  orders:{title:'订单管理',desc:'创建订单自动扣减库存并登记销售收入',add:'新增销售订单',fields:[['no','订单编号'],['customer','客户名称'],['date','下单日期'],['sku','商品SKU'],['qty','销售数量'],['unitPrice','销售单价'],['status','订单状态']],cols:[['no','订单编号'],['customer','客户'],['date','日期'],['items','订单明细'],['amount','订单金额'],['status','订单状态']]},
@@ -35,7 +35,7 @@ function App(){
  const save=()=>{
   const row={...form,id:editing||Date.now()};
   if(active==='products'){
-   if(!row.sku||!row.name){toast('请填写商品SKU和名称');return}
+   if(!row.sku||!row.name){toast('请填写商品SKU和货号');return}
    if(!editing&&products.some(p=>p.sku===row.sku)){toast('该SKU已存在');return}
    setData(d=>({...d,products:editing?d.products.map(p=>p.id===editing?{...row,cost:Number(row.cost||0),price:Number(row.price||0),stock:Number(row.stock||0)}:p):[{...row,cost:Number(row.cost||0),price:Number(row.price||0),stock:Number(row.stock||0)},...d.products]}));
   }else if(active==='purchases'){
